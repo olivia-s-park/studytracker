@@ -1,0 +1,6 @@
+out/
+lib/
+*.class
+
+Courses.txt
+Sessions.csv
