@@ -37,7 +37,7 @@ public class StudyTracker {
             System.out.print("Choose: ");
 
             String choice = input.nextLine();
-
+        
             if (choice.equals("1")) {
                 startSession(input);
             } else if (choice.equals("2")) {
@@ -56,6 +56,7 @@ public class StudyTracker {
                 System.out.println("Wrong input, try again.");
             }
         }
+        // close the scanner so we don't leak resources
         input.close();
     }
 
@@ -108,6 +109,7 @@ public class StudyTracker {
     }
 
     public static void addClass(Scanner input) {
+        // get the name of the class from the user
         System.out.print("Name of the class: ");
         String name = input.nextLine().trim();
         name = name.replace(",", ""); // commas would break the csv file
