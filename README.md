@@ -4,7 +4,7 @@ A study tracker that tracks your study time and writes weekly reports.
 
 ## The Problem
 
-I try to be balanced when studying for different courses, but sometimes I neglect a subject or spend too much time studying one subject. I need to the study time properly.
+I try to be balanced when studying for different courses, but sometimes I neglect a subject or spend too much time studying one subject. I need to balance the study time properly.
 
 ## How It Works
 
