@@ -237,16 +237,14 @@ public class StudyTracker {
 
     // reads Courses.txt into a list, skips blank lines
     public static ArrayList<String> loadCourses(String fileName) {
-        ArrayList<String> courses = new ArrayList<String>();
-        try {
-            Scanner reader = new Scanner(new File(fileName));
+        ArrayList<String> courses = new ArrayList<>();
+        try (Scanner reader = new Scanner(new File(fileName))) {
             while (reader.hasNextLine()) {
                 String line = reader.nextLine().trim();
                 if (!line.equals("")) {
                     courses.add(line);
                 }
             }
-            reader.close();
         } catch (FileNotFoundException e) {
             // no file yet (first time running), just return the empty list
         }
@@ -255,12 +253,10 @@ public class StudyTracker {
 
     // overwrites Courses.txt with whatever is in the list
     public static void saveCourses(ArrayList<String> courses, String fileName) {
-        try {
-            FileWriter writer = new FileWriter(fileName);
+        try (FileWriter writer = new FileWriter(fileName)) {
             for (int i = 0; i < courses.size(); i++) {
                 writer.write(courses.get(i) + "\n");
             }
-            writer.close();
         } catch (IOException e) {
             System.out.println("Error saving classes: " + e.getMessage());
         }
@@ -268,8 +264,7 @@ public class StudyTracker {
 
     // adds one line to the end of Sessions.csv
     public static void saveSession(String course, String date, int minutes, String fileName) {
-        try {
-            FileWriter writer = new FileWriter(fileName, true); // true = add to the end instead of overwriting
+        try(FileWriter writer = new FileWriter(fileName, true)) {
             writer.write(course + "," + date + "," + minutes + "\n");
             writer.close();
         } catch (IOException e) {
@@ -279,9 +274,8 @@ public class StudyTracker {
 
     // reads every session from Sessions.csv
     public static ArrayList<Session> loadSessions(String fileName) {
-        ArrayList<Session> sessions = new ArrayList<Session>();
-        try {
-            Scanner reader = new Scanner(new File(fileName));
+        ArrayList<Session> sessions = new ArrayList<>();
+        try (Scanner reader = new Scanner(new File(fileName))) {
             while (reader.hasNextLine()) {
                 String line = reader.nextLine();
                 String[] parts = line.split(","); // parts[0] = course, parts[1] = date, parts[2] = minutes
@@ -295,7 +289,6 @@ public class StudyTracker {
                     }
                 }
             }
-            reader.close();
         } catch (FileNotFoundException e) {
             // no sessions yet
         }
