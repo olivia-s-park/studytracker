@@ -51,3 +51,6 @@ Features I haven't built yet but plan to.
 ## Author
 
 Olivia park, https://github.com/olivia-s-park
+
+## Demo
+https://drive.google.com/file/d/1GoPLTKRaDZ4EAI0wr06SoFeXbhMwTrdD/view?usp=sharing
